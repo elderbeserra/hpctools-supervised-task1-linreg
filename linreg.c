@@ -111,13 +111,27 @@ void compute_Xty_naive(const double *X, const double *y, double *Xty, int N, int
  * ---------------------------------------------------------------------- */
 int main(int argc, char **argv) {
   if (argc < 3) {
-      fprintf(stderr, "Usage: %s N p [seed]\n", argv[0]);
+      fprintf(stderr, "Usage: %s N p [seed] [--solver ge|gj]\n", argv[0]);
       return 1;
   }
 
   int N = atoi(argv[1]);
   int p = atoi(argv[2]);
-  unsigned long seed = (argc > 3) ? strtoul(argv[3], NULL, 10) : 42;
+  unsigned long seed = 42;
+  const char *solver = "ge";
+
+  for (int i = 3; i < argc; i++) {
+      if (strcmp(argv[i], "--solver") == 0 && i + 1 < argc) {
+          solver = argv[++i];
+      } else {
+          seed = strtoul(argv[i], NULL, 10);
+      }
+  }
+
+  if (strcmp(solver, "ge") != 0 && strcmp(solver, "gj") != 0) {
+      fprintf(stderr, "Use 'ge' or 'gj'.\n", solver);
+      return 1;
+  }
 
   rng_seed((unsigned int)seed);
 
@@ -140,11 +154,15 @@ int main(int argc, char **argv) {
   timestamp(&t_start);
   compute_XtX_naive(X, XtX, N, p);
   compute_Xty_naive(X, y, Xty, N, p);
-  gaussian_elimination_solve(XtX, Xty, beta, p);
+  if (strcmp(solver, "gj") == 0) {
+      gauss_jordan_solve(XtX, Xty, beta, p);
+  } else {
+      gaussian_elimination_solve(XtX, Xty, beta, p);
+  }
   timestamp(&t_end);
   double elapsed = diff_seconds(&t_start, &t_end);
 
-  printf("N = %d, p = %d\n", N, p);
+  printf("N = %d, p = %d, solver = %s\n", N, p, solver);
   printf("Compute time: %.6f s\n", elapsed);
   check_solution(beta, beta_true, p);
 
