@@ -1,0 +1,10 @@
+Function                    CPU Time  CPU Time:Effective Time  CPU Time:Spin Time  CPU Time:Overhead Time  Module         Function (Full)             Source File  Start Address
+--------------------------  --------  -----------------------  ------------------  ----------------------  -------------  --------------------------  -----------  -------------
+compute_XtX_opt               3.850s                   3.850s                  0s                      0s  linreg_gcc_O3  compute_XtX_opt             linreg.c     0x1780       
+gaussian_elimination_solve    1.140s                   1.140s                  0s                      0s  linreg_gcc_O3  gaussian_elimination_solve  gaussian.c   0x1c30       
+func@0x7dcb0                  0.060s                   0.060s                  0s                      0s  libm.so.6      func@0x7dcb0                [Unknown]    0x7dcb0      
+generate_data                 0.020s                   0.020s                  0s                      0s  linreg_gcc_O3  generate_data               linreg.c     0x1650       
+func@0x1070                   0.020s                   0.020s                  0s                      0s  linreg_gcc_O3  func@0x1070                 [Unknown]    0x1070       
+rng_gaussian                  0.020s                   0.020s                  0s                      0s  linreg_gcc_O3  rng_gaussian                rng.c        0x2ce0       
+func@0x772e0                  0.020s                   0.020s                  0s                      0s  libm.so.6      func@0x772e0                [Unknown]    0x772e0      
+func@0x15af50                 0.010s                   0.010s                  0s                      0s  libc.so.6      func@0x15af50               [Unknown]    0x15af50     

@@ -1,0 +1,1281 @@
+===== profiling/baseline/vec_report_gcc_O3.txt (filtered) =====
+linreg.c:53:3: missed: couldn't vectorize loop
+linreg.c:53:3: missed: not vectorized: control flow in loop.
+linreg.c:55:7: missed: couldn't vectorize loop
+linreg.c:56:24: missed: statement clobbers memory: xij_40 = rng_gaussian ();
+linreg.c:50:3: missed: couldn't vectorize loop
+linreg.c:51:36: missed: statement clobbers memory: _1 = rng_uniform ();
+linreg.c:51:36: missed: statement clobbers memory: _1 = rng_uniform ();
+linreg.c:56:24: missed: statement clobbers memory: xij_40 = rng_gaussian ();
+linreg.c:60:33: missed: statement clobbers memory: _17 = rng_gaussian ();
+linreg.c:87:3: missed: couldn't vectorize loop
+linreg.c:87:3: missed: not vectorized: multiple nested loops.
+linreg.c:88:7: missed: couldn't vectorize loop
+linreg.c:88:7: missed: not vectorized: control flow in loop.
+linreg.c:90:11: missed: couldn't vectorize loop
+linreg.c:91:23: missed: not vectorized: no vectype for stmt: _9 = *_8;
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:71:10: missed: statement clobbers memory: __builtin_memset (XtX_30(D), 0, _3);
+linreg.c:100:3: missed: couldn't vectorize loop
+linreg.c:100:3: missed: not vectorized: control flow in loop.
+linreg.c:102:7: missed: couldn't vectorize loop
+linreg.c:103:19: missed: not vectorized: no vectype for stmt: _6 = *_5;
+linreg.c:72:3: missed: couldn't vectorize loop
+linreg.c:112:5: missed: not vectorized: unsupported use in stmt.
+linreg.c:100:3: missed: couldn't vectorize loop
+linreg.c:100:3: missed: not vectorized: control flow in loop.
+linreg.c:102:7: missed: couldn't vectorize loop
+linreg.c:103:19: missed: not vectorized: no vectype for stmt: _97 = *_96;
+linreg.c:123:3: missed: couldn't vectorize loop
+linreg.c:123:3: missed: not vectorized: control flow in loop.
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:100:10: missed: statement clobbers memory: __fprintf_chk (stderr.0_2, 1, "Usage: %s N p [seed] [--solver ge|gj]\n", _1);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/stdlib.h:363:16: missed: statement clobbers memory: _88 = strtol (_3, 0B, 10);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/stdlib.h:363:16: missed: statement clobbers memory: _86 = strtol (_4, 0B, 10);
+linreg.c:124:11: missed: statement clobbers memory: _9 = strcmp (_8, "--solver");
+linreg.c:127:18: missed: statement clobbers memory: seed_82 = strtoul (_8, 0B, 10);
+linreg.c:131:7: missed: statement clobbers memory: _14 = strcmp (solver_165, "ge");
+linreg.c:131:36: missed: statement clobbers memory: _15 = strcmp (solver_165, "gj");
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:100:10: missed: statement clobbers memory: __fprintf_chk (stderr.1_16, 1, "Use \'ge\' or \'gj\'.\n", solver_165);
+linreg.c:136:3: missed: statement clobbers memory: rng_seed (_17);
+linreg.c:138:25: missed: statement clobbers memory: X_58 = malloc (_20);
+linreg.c:139:33: missed: statement clobbers memory: beta_true_60 = malloc (_22);
+linreg.c:140:25: missed: statement clobbers memory: y_62 = malloc (_24);
+linreg.c:141:27: missed: statement clobbers memory: XtX_64 = malloc (_27);
+linreg.c:142:27: missed: statement clobbers memory: Xty_66 = malloc (_22);
+linreg.c:143:28: missed: statement clobbers memory: beta_68 = malloc (_22);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:100:10: missed: statement clobbers memory: __fprintf_chk (stderr.2_40, 1, "Error: Memory allocation failed.\n");
+linreg.c:151:3: missed: statement clobbers memory: generate_data (X_58, beta_true_60, y_62, _89, _87, 1.00000000000000002081668171172168513294309377670288085938e-2);
+timer.h:13:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+timer.h:14:3: missed: statement clobbers memory: clock_gettime (1, &t_start);
+timer.h:15:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+linreg.c:155:3: missed: statement clobbers memory: compute_XtX_naive (X_58, XtX_64, _89, _87);
+linreg.c:157:7: missed: statement clobbers memory: _41 = strcmp (solver_90, "gj");
+linreg.c:158:7: missed: statement clobbers memory: gauss_jordan_solve (XtX_64, Xty_66, beta_68, _87);
+linreg.c:160:7: missed: statement clobbers memory: gaussian_elimination_solve (XtX_64, Xty_66, beta_68, _87);
+timer.h:13:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+timer.h:14:3: missed: statement clobbers memory: clock_gettime (1, &t_end);
+timer.h:15:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "N = %d, p = %d, solver = %s\n", _89, _87, solver_90);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "Compute time: %.6f s\n", _120);
+linreg.c:79:16: missed: statement clobbers memory: rms_153 = sqrt (_152);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "Max |beta - beta_true|: %.6f\n", max_diff_179);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "RMS |beta - beta_true|: %.6f\n", rms_153);
+linreg.c:169:3: missed: statement clobbers memory: free (X_58);
+linreg.c:170:3: missed: statement clobbers memory: free (beta_true_60);
+linreg.c:171:3: missed: statement clobbers memory: free (y_62);
+linreg.c:172:3: missed: statement clobbers memory: free (XtX_64);
+linreg.c:173:3: missed: statement clobbers memory: free (Xty_66);
+linreg.c:174:3: missed: statement clobbers memory: free (beta_68);
+gaussian.c:80:4: missed: couldn't vectorize loop
+gaussian.c:80:4: missed: not vectorized: control flow in loop.
+gaussian.c:82:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:82:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:68:4: missed: couldn't vectorize loop
+gaussian.c:68:4: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+gaussian.c:72:8: missed: couldn't vectorize loop
+gaussian.c:75:36: missed: not vectorized: complicated access pattern.
+gaussian.c:74:12: optimized: loop vectorized using 64 byte vectors
+gaussian.c:74:12: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:74:12: optimized: loop vectorized using 32 byte vectors
+gaussian.c:54:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:54:8: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:54:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:46:4: missed: couldn't vectorize loop
+gaussian.c:63:6: missed: not vectorized: unsupported use in stmt.
+gaussian.c:36:4: missed: couldn't vectorize loop
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_100, _96, _91);
+gaussian.c:65:28: missed: statement clobbers memory: aug_70 = malloc (_3);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_100, _96, _91);
+gaussian.c:85:4: missed: statement clobbers memory: free (aug_70);
+gaussian.c:107:4: missed: couldn't vectorize loop
+gaussian.c:107:45: missed: not vectorized: no vectype for stmt: _41 = *_37;
+gaussian.c:95:4: missed: couldn't vectorize loop
+gaussian.c:95:4: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+gaussian.c:100:8: missed: couldn't vectorize loop
+gaussian.c:100:8: missed: not vectorized: control flow in loop.
+gaussian.c:103:12: optimized: loop vectorized using 64 byte vectors
+gaussian.c:103:12: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:103:12: optimized: loop vectorized using 32 byte vectors
+gaussian.c:98:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:98:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:54:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:54:8: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:54:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:46:4: missed: couldn't vectorize loop
+gaussian.c:88:6: missed: not vectorized: unsupported use in stmt.
+gaussian.c:36:4: missed: couldn't vectorize loop
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_86, _82, _77);
+gaussian.c:90:28: missed: statement clobbers memory: aug_59 = malloc (_3);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_86, _82, _77);
+gaussian.c:108:4: missed: statement clobbers memory: free (aug_59);
+rng.c:33:22: missed: statement clobbers memory: _1 = log (_27);
+rng.c:33:10: missed: statement clobbers memory: _31 = sqrt (_2);
+
+===== profiling/baseline/vec_report_gcc_Ofast.txt (filtered) =====
+linreg.c:53:3: missed: couldn't vectorize loop
+linreg.c:53:3: missed: not vectorized: control flow in loop.
+linreg.c:55:7: missed: couldn't vectorize loop
+linreg.c:56:24: missed: statement clobbers memory: xij_40 = rng_gaussian ();
+linreg.c:50:3: missed: couldn't vectorize loop
+linreg.c:51:36: missed: statement clobbers memory: _1 = rng_uniform ();
+linreg.c:51:36: missed: statement clobbers memory: _1 = rng_uniform ();
+linreg.c:56:24: missed: statement clobbers memory: xij_40 = rng_gaussian ();
+linreg.c:60:33: missed: statement clobbers memory: _17 = rng_gaussian ();
+linreg.c:87:3: missed: couldn't vectorize loop
+linreg.c:87:3: missed: not vectorized: multiple nested loops.
+linreg.c:88:7: missed: couldn't vectorize loop
+linreg.c:88:7: missed: not vectorized: control flow in loop.
+linreg.c:90:11: missed: couldn't vectorize loop
+linreg.c:91:23: missed: not vectorized: no vectype for stmt: _9 = *_8;
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:71:10: missed: statement clobbers memory: __builtin_memset (XtX_30(D), 0, _3);
+linreg.c:100:3: missed: couldn't vectorize loop
+linreg.c:100:3: missed: not vectorized: control flow in loop.
+linreg.c:102:7: optimized: loop vectorized using 16 byte vectors
+linreg.c:72:3: optimized: loop vectorized using 64 byte vectors
+linreg.c:72:3: optimized: loop vectorized using 32 byte vectors
+linreg.c:100:3: missed: couldn't vectorize loop
+linreg.c:100:3: missed: not vectorized: control flow in loop.
+linreg.c:102:7: optimized: loop vectorized using 16 byte vectors
+linreg.c:123:3: missed: couldn't vectorize loop
+linreg.c:123:3: missed: not vectorized: control flow in loop.
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:100:10: missed: statement clobbers memory: __fprintf_chk (stderr.0_2, 1, "Usage: %s N p [seed] [--solver ge|gj]\n", _1);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/stdlib.h:363:16: missed: statement clobbers memory: _88 = strtol (_3, 0B, 10);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/stdlib.h:363:16: missed: statement clobbers memory: _86 = strtol (_4, 0B, 10);
+linreg.c:124:11: missed: statement clobbers memory: _9 = strcmp (_8, "--solver");
+linreg.c:127:18: missed: statement clobbers memory: seed_82 = strtoul (_8, 0B, 10);
+linreg.c:131:7: missed: statement clobbers memory: _14 = strcmp (solver_164, "ge");
+linreg.c:131:36: missed: statement clobbers memory: _15 = strcmp (solver_164, "gj");
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:100:10: missed: statement clobbers memory: __fprintf_chk (stderr.1_16, 1, "Use \'ge\' or \'gj\'.\n", solver_164);
+linreg.c:136:3: missed: statement clobbers memory: rng_seed (_17);
+linreg.c:138:25: missed: statement clobbers memory: X_58 = malloc (_20);
+linreg.c:139:33: missed: statement clobbers memory: beta_true_60 = malloc (_22);
+linreg.c:140:25: missed: statement clobbers memory: y_62 = malloc (_24);
+linreg.c:141:27: missed: statement clobbers memory: XtX_64 = malloc (_27);
+linreg.c:142:27: missed: statement clobbers memory: Xty_66 = malloc (_22);
+linreg.c:143:28: missed: statement clobbers memory: beta_68 = malloc (_22);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:100:10: missed: statement clobbers memory: __fprintf_chk (stderr.2_40, 1, "Error: Memory allocation failed.\n");
+linreg.c:151:3: missed: statement clobbers memory: generate_data (X_58, beta_true_60, y_62, _89, _87, 1.00000000000000002081668171172168513294309377670288085938e-2);
+timer.h:13:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+timer.h:14:3: missed: statement clobbers memory: clock_gettime (1, &t_start);
+timer.h:15:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+linreg.c:155:3: missed: statement clobbers memory: compute_XtX_naive (X_58, XtX_64, _89, _87);
+linreg.c:157:7: missed: statement clobbers memory: _41 = strcmp (solver_90, "gj");
+linreg.c:158:7: missed: statement clobbers memory: gauss_jordan_solve (XtX_64, Xty_66, beta_68, _87);
+linreg.c:160:7: missed: statement clobbers memory: gaussian_elimination_solve (XtX_64, Xty_66, beta_68, _87);
+timer.h:13:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+timer.h:14:3: missed: statement clobbers memory: clock_gettime (1, &t_end);
+timer.h:15:3: missed: statement clobbers memory: __asm__ __volatile__("" :  :  : "memory");
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "N = %d, p = %d, solver = %s\n", _89, _87, solver_90);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "Compute time: %.6f s\n", _120);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "Max |beta - beta_true|: %.6f\n", max_diff_178);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/stdio2.h:107:10: missed: statement clobbers memory: __printf_chk (1, "RMS |beta - beta_true|: %.6f\n", rms_154);
+linreg.c:169:3: missed: statement clobbers memory: free (X_58);
+linreg.c:170:3: missed: statement clobbers memory: free (beta_true_60);
+linreg.c:171:3: missed: statement clobbers memory: free (y_62);
+linreg.c:172:3: missed: statement clobbers memory: free (XtX_64);
+linreg.c:173:3: missed: statement clobbers memory: free (Xty_66);
+linreg.c:174:3: missed: statement clobbers memory: free (beta_68);
+gaussian.c:80:4: missed: couldn't vectorize loop
+gaussian.c:80:4: missed: not vectorized: control flow in loop.
+gaussian.c:82:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:82:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:68:4: missed: couldn't vectorize loop
+gaussian.c:68:4: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+gaussian.c:72:8: missed: couldn't vectorize loop
+gaussian.c:75:36: missed: not vectorized: complicated access pattern.
+gaussian.c:74:12: optimized: loop vectorized using 64 byte vectors
+gaussian.c:74:12: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:74:12: optimized: loop vectorized using 32 byte vectors
+gaussian.c:54:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:54:8: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:54:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:46:4: missed: couldn't vectorize loop
+gaussian.c:63:6: missed: not vectorized: unsupported use in stmt.
+gaussian.c:36:4: missed: couldn't vectorize loop
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_100, _96, _91);
+gaussian.c:65:28: missed: statement clobbers memory: aug_70 = malloc (_3);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_100, _96, _91);
+gaussian.c:85:4: missed: statement clobbers memory: free (aug_70);
+gaussian.c:107:4: missed: couldn't vectorize loop
+gaussian.c:107:45: missed: not vectorized: no vectype for stmt: _41 = *_37;
+gaussian.c:95:4: missed: couldn't vectorize loop
+gaussian.c:95:4: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+gaussian.c:100:8: missed: couldn't vectorize loop
+gaussian.c:100:8: missed: not vectorized: control flow in loop.
+gaussian.c:103:12: optimized: loop vectorized using 64 byte vectors
+gaussian.c:103:12: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:103:12: optimized: loop vectorized using 32 byte vectors
+gaussian.c:98:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:98:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:54:8: optimized: loop vectorized using 64 byte vectors
+gaussian.c:54:8: optimized:  loop versioned for vectorization because of possible aliasing
+gaussian.c:54:8: optimized: loop vectorized using 32 byte vectors
+gaussian.c:46:4: missed: couldn't vectorize loop
+gaussian.c:88:6: missed: not vectorized: unsupported use in stmt.
+gaussian.c:36:4: missed: couldn't vectorize loop
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_86, _82, _77);
+gaussian.c:90:28: missed: statement clobbers memory: aug_59 = malloc (_3);
+/mnt/netapp1/Optcesga_FT2_RHEL7/2020/gentoo/22072020/usr/include/bits/string_fortified.h:34:10: missed: statement clobbers memory: __builtin_memcpy (_86, _82, _77);
+gaussian.c:108:4: missed: statement clobbers memory: free (aug_59);
+
+===== profiling/baseline/vec_report_icx_O3.txt =====
+linreg.c:132:46: warning: data argument not used by format string [-Wformat-extra-args]
+      fprintf(stderr, "Use 'ge' or 'gj'.\n", solver);
+                      ~~~~~~~~~~~~~~~~~~~~~  ^
+1 warning generated.
+
+===== profiling/baseline/memcheck_cfg1.txt =====
+==2076918== Memcheck, a memory error detector
+==2076918== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==2076918== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==2076918== Command: profiling/baseline/linreg_gcc_O1 20000 50
+==2076918== 
+
+valgrind:  Fatal error at startup: a function redirection
+valgrind:  which is mandatory for this platform-tool combination
+valgrind:  cannot be set up.  Details of the redirection are:
+valgrind:  
+valgrind:  A must-be-redirected function
+valgrind:  whose name matches the pattern:      strlen
+valgrind:  in an object with soname matching:   ld-linux-x86-64.so.2
+valgrind:  was not found whilst processing
+valgrind:  symbols from the object with soname: ld-linux-x86-64.so.2
+valgrind:  
+valgrind:  Possible fixes: (1, short term): install glibc's debuginfo
+valgrind:  package on this machine.  (2, longer term): ask the packagers
+valgrind:  for your Linux distribution to please in future ship a non-
+valgrind:  stripped ld.so (or whatever the dynamic linker .so is called)
+valgrind:  that exports the above-named function using the standard
+valgrind:  calling conventions for this platform.  The package you need
+valgrind:  to install for fix (1) is called
+valgrind:  
+valgrind:    On Debian, Ubuntu:                 libc6-dbg
+valgrind:    On SuSE, openSuSE, Fedora, RHEL:   glibc-debuginfo
+valgrind:  
+valgrind:  Note that if you are debugging a 32 bit process on a
+valgrind:  64 bit system, you will need a corresponding 32 bit debuginfo
+valgrind:  package (e.g. libc6-dbg:i386).
+valgrind:  
+valgrind:  Cannot continue -- exiting now.  Sorry.
+
+
+===== profiling/baseline/cachegrind_gcc_cfg1_summary.txt =====
+==2076931== Cachegrind, a cache and branch-prediction profiler
+==2076931== Copyright (C) 2002-2017, and GNU GPL'd, by Nicholas Nethercote et al.
+==2076931== Using Valgrind-3.19.0 and LibVEX; rerun with -h for copyright info
+==2076931== Command: profiling/baseline/linreg_gcc_O3 20000 50
+==2076931== 
+--2076931-- warning: L3 cache found, using its data for the LL simulation.
+vex amd64->IR: unhandled instruction bytes: 0x62 0xF1 0x7F 0x8 0x7B 0xC0 0x89 0x5 0xB1 0x26
+vex amd64->IR:   REX=0 REX.W=0 REX.R=0 REX.X=0 REX.B=0
+vex amd64->IR:   VEX=0 VEX.L=0 VEX.nVVVV=0x0 ESC=NONE
+vex amd64->IR:   PFX.66=0 PFX.F2=0 PFX.F3=0
+==2076931== valgrind: Unrecognised instruction at address 0x10a9ef.
+==2076931==    at 0x10A9EF: rng_uniform (rng.c:25)
+==2076931==    by 0x109744: generate_data (linreg.c:51)
+==2076931==    by 0x1092F9: main (linreg.c:151)
+==2076931== Your program just tried to execute an instruction that Valgrind
+==2076931== did not recognise.  There are two possible reasons for this.
+==2076931== 1. Your program has a bug and erroneously jumped to a non-code
+==2076931==    location.  If you are running Memcheck and you just saw a
+==2076931==    warning about a bad jump, it's probably your program's fault.
+==2076931== 2. The instruction is legitimate but Valgrind doesn't handle it,
+==2076931==    i.e. it's Valgrind's fault.  If you think this is the case or
+==2076931==    you are not sure, please let us know and we'll try to fix it.
+==2076931== Either way, Valgrind will now raise a SIGILL signal which will
+==2076931== probably kill your program.
+==2076931== 
+==2076931== Process terminating with default action of signal 4 (SIGILL): dumping core
+==2076931==  Illegal opcode at address 0x10A9EF
+==2076931==    at 0x10A9EF: rng_uniform (rng.c:25)
+==2076931==    by 0x109744: generate_data (linreg.c:51)
+==2076931==    by 0x1092F9: main (linreg.c:151)
+==2076931== 
+==2076931== I   refs:      282,667
+==2076931== I1  misses:        939
+==2076931== LLi misses:        932
+==2076931== I1  miss rate:    0.33%
+==2076931== LLi miss rate:    0.33%
+==2076931== 
+==2076931== D   refs:       80,574  (64,024 rd   + 16,550 wr)
+==2076931== D1  misses:      3,326  ( 2,663 rd   +    663 wr)
+==2076931== LLd misses:      2,902  ( 2,268 rd   +    634 wr)
+==2076931== D1  miss rate:     4.1% (   4.2%     +    4.0%  )
+==2076931== LLd miss rate:     3.6% (   3.5%     +    3.8%  )
+==2076931== 
+==2076931== LL refs:         4,265  ( 3,602 rd   +    663 wr)
+==2076931== LL misses:       3,834  ( 3,200 rd   +    634 wr)
+==2076931== LL miss rate:      1.1% (   0.9%     +    3.8%  )
+==2076931== 
+==2076931== Branches:       58,233  (57,815 cond +    418 ind)
+==2076931== Mispredicts:     6,354  ( 6,175 cond +    179 ind)
+==2076931== Mispred rate:     10.9% (  10.7%     +   42.8%   )
+
+===== profiling/baseline/gprof_gcc_20000_50.txt =====
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  Ts/call  Ts/call  name    
+100.07      0.24     0.24                             compute_XtX_naive
+  0.00      0.24     0.00  1020000     0.00     0.00  rng_gaussian
+  0.00      0.24     0.00       50     0.00     0.00  rng_uniform
+
+			Call graph
+
+
+granularity: each sample hit covers 2 byte(s) for 4.16% of 0.24 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]    100.0    0.24    0.00                 compute_XtX_naive [1]
+-----------------------------------------------
+                0.00    0.00 1020000/1020000     generate_data [10]
+[2]      0.0    0.00    0.00 1020000         rng_gaussian [2]
+-----------------------------------------------
+                0.00    0.00      50/50          generate_data [10]
+[3]      0.0    0.00    0.00      50         rng_uniform [3]
+-----------------------------------------------
+
+Index by function name
+
+   [1] compute_XtX_naive       [2] rng_gaussian            [3] rng_uniform
+
+===== profiling/baseline/gprof_gcc_2000_2000.txt =====
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  ns/call  ns/call  name    
+ 92.22     19.15    19.15                             compute_XtX_naive
+  7.61     20.73     1.58                             gaussian_elimination_solve
+  0.19     20.77     0.04  4002000    10.00    10.00  rng_gaussian
+  0.05     20.78     0.01                             generate_data
+  0.00     20.78     0.00     2000     0.00     0.00  rng_uniform
+
+			Call graph
+
+
+granularity: each sample hit covers 2 byte(s) for 0.05% of 20.78 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     92.2   19.15    0.00                 compute_XtX_naive [1]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]      7.6    1.58    0.00                 gaussian_elimination_solve [2]
+-----------------------------------------------
+                                                 <spontaneous>
+[3]      0.2    0.01    0.04                 generate_data [3]
+                0.04    0.00 4002000/4002000     rng_gaussian [4]
+                0.00    0.00    2000/2000        rng_uniform [5]
+-----------------------------------------------
+                0.04    0.00 4002000/4002000     generate_data [3]
+[4]      0.2    0.04    0.00 4002000         rng_gaussian [4]
+-----------------------------------------------
+                0.00    0.00    2000/2000        generate_data [3]
+[5]      0.0    0.00    0.00    2000         rng_uniform [5]
+-----------------------------------------------
+
+Index by function name
+
+   [1] compute_XtX_naive       [3] generate_data           [5] rng_uniform
+   [2] gaussian_elimination_solve [4] rng_gaussian
+
+===== profiling/baseline/gprof_gcc_50000_300.txt =====
+Flat profile:
+
+Each sample counts as 0.01 seconds.
+  %   cumulative   self              self     total           
+ time   seconds   seconds    calls  us/call  us/call  name    
+ 98.82     19.75    19.75                             compute_XtX_naive
+  0.55     19.86     0.11 15050000     0.01     0.01  rng_gaussian
+  0.55     19.97     0.11                             generate_data
+  0.10     19.99     0.02      300    66.71    66.71  rng_uniform
+  0.05     20.00     0.01                             gaussian_elimination_solve
+
+			Call graph
+
+
+granularity: each sample hit covers 2 byte(s) for 0.05% of 20.00 seconds
+
+index % time    self  children    called     name
+                                                 <spontaneous>
+[1]     98.7   19.75    0.00                 compute_XtX_naive [1]
+-----------------------------------------------
+                                                 <spontaneous>
+[2]      1.2    0.11    0.13                 generate_data [2]
+                0.11    0.00 15050000/15050000     rng_gaussian [3]
+                0.02    0.00     300/300         rng_uniform [4]
+-----------------------------------------------
+                0.11    0.00 15050000/15050000     generate_data [2]
+[3]      0.6    0.11    0.00 15050000         rng_gaussian [3]
+-----------------------------------------------
+                0.02    0.00     300/300         generate_data [2]
+[4]      0.1    0.02    0.00     300         rng_uniform [4]
+-----------------------------------------------
+                                                 <spontaneous>
+[5]      0.1    0.01    0.00                 gaussian_elimination_solve [5]
+-----------------------------------------------
+
+Index by function name
+
+   [1] compute_XtX_naive       [2] generate_data           [4] rng_uniform
+   [5] gaussian_elimination_solve [3] rng_gaussian
+
+===== profiling/baseline/perf_basic_gcc_20000_50.txt =====
+
+ Performance counter stats for 'profiling/baseline/linreg_gcc_O3 20000 50':
+
+       739,361,062      cycles:u                  #    2.762 GHz                    
+       560,953,926      instructions:u            #    0.76  insn per cycle         
+        77,251,713      branches:u                #  288.564 M/sec                  
+         1,241,165      branch-misses:u           #    1.61% of all branches        
+       151,855,667      L1-dcache-loads:u         #  567.238 M/sec                  
+        93,245,485      L1-dcache-load-misses:u   #   61.40% of all L1-dcache accesses
+        68,032,037      LLC-loads:u               #  254.125 M/sec                  
+           246,522      LLC-load-misses:u         #    0.36% of all LL-cache accesses
+            267.71 msec task-clock:u              #    0.985 CPUs utilized          
+
+       0.271867473 seconds time elapsed
+
+       0.264286000 seconds user
+       0.002994000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_gcc_2000_2000.txt =====
+
+ Performance counter stats for 'profiling/baseline/linreg_gcc_O3 2000 2000':
+
+    58,057,059,427      cycles:u                  #    2.773 GHz                    
+    59,340,363,909      instructions:u            #    1.02  insn per cycle         
+     8,464,932,459      branches:u                #  404.283 M/sec                  
+        10,278,170      branch-misses:u           #    0.12% of all branches        
+    16,902,240,784      L1-dcache-loads:u         #  807.246 M/sec                  
+    16,685,330,849      L1-dcache-load-misses:u   #   98.72% of all L1-dcache accesses
+       802,695,690      LLC-loads:u               #   38.337 M/sec                  
+       706,498,225      LLC-load-misses:u         #   88.02% of all LL-cache accesses
+         20,938.15 msec task-clock:u              #    1.000 CPUs utilized          
+
+      20.943093778 seconds time elapsed
+
+      20.852163000 seconds user
+       0.016940000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_gcc_50000_300.txt =====
+
+ Performance counter stats for 'profiling/baseline/linreg_gcc_O3 50000 300':
+
+    56,838,093,752      cycles:u                  #    2.787 GHz                    
+    34,618,068,871      instructions:u            #    0.61  insn per cycle         
+     4,902,623,457      branches:u                #  240.353 M/sec                  
+        17,806,521      branch-misses:u           #    0.36% of all branches        
+     9,766,354,856      L1-dcache-loads:u         #  478.799 M/sec                  
+     8,900,570,862      L1-dcache-load-misses:u   #   91.14% of all L1-dcache accesses
+     4,903,716,103      LLC-loads:u               #  240.406 M/sec                  
+       652,559,539      LLC-load-misses:u         #   13.31% of all LL-cache accesses
+         20,397.61 msec task-clock:u              #    1.000 CPUs utilized          
+
+      20.402880380 seconds time elapsed
+
+      20.302827000 seconds user
+       0.022931000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_icc_20000_50.txt =====
+
+ Performance counter stats for 'profiling/baseline/linreg_icc_O3 20000 50':
+
+        80,973,526      cycles:u                  #    2.499 GHz                    
+       209,296,411      instructions:u            #    2.58  insn per cycle         
+        14,882,164      branches:u                #  459.331 M/sec                  
+            26,375      branch-misses:u           #    0.18% of all branches        
+        59,269,849      L1-dcache-loads:u         # 1829.337 M/sec                  
+           332,921      L1-dcache-load-misses:u   #    0.56% of all L1-dcache accesses
+            84,464      LLC-loads:u               #    2.607 M/sec                  
+            46,046      LLC-load-misses:u         #   54.52% of all LL-cache accesses
+             32.40 msec task-clock:u              #    0.740 CPUs utilized          
+
+       0.043754481 seconds time elapsed
+
+       0.030888000 seconds user
+       0.001997000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_icc_2000_2000.txt =====
+
+ Performance counter stats for 'profiling/baseline/linreg_icc_O3 2000 2000':
+
+     7,922,881,013      cycles:u                  #    2.686 GHz                    
+     7,292,451,798      instructions:u            #    0.92  insn per cycle         
+       378,511,463      branches:u                #  128.345 M/sec                  
+           378,526      branch-misses:u           #    0.10% of all branches        
+     2,571,277,165      L1-dcache-loads:u         #  871.862 M/sec                  
+       847,206,744      L1-dcache-load-misses:u   #   32.95% of all L1-dcache accesses
+       166,508,213      LLC-loads:u               #   56.459 M/sec                  
+        66,153,625      LLC-load-misses:u         #   39.73% of all LL-cache accesses
+          2,949.18 msec task-clock:u              #    0.996 CPUs utilized          
+
+       2.960874067 seconds time elapsed
+
+       2.925932000 seconds user
+       0.012964000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_icc_50000_300.txt =====
+
+ Performance counter stats for 'profiling/baseline/linreg_icc_O3 50000 300':
+
+     1,679,024,322      cycles:u                  #    2.655 GHz                    
+     4,970,064,914      instructions:u            #    2.96  insn per cycle         
+       277,711,358      branches:u                #  439.095 M/sec                  
+           987,224      branch-misses:u           #    0.36% of all branches        
+     1,355,646,457      L1-dcache-loads:u         # 2143.439 M/sec                  
+       147,376,657      L1-dcache-load-misses:u   #   10.87% of all L1-dcache accesses
+         1,776,504      LLC-loads:u               #    2.809 M/sec                  
+         1,331,814      LLC-load-misses:u         #   74.97% of all LL-cache accesses
+            632.46 msec task-clock:u              #    0.996 CPUs utilized          
+
+       0.634880102 seconds time elapsed
+
+       0.609022000 seconds user
+       0.021896000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_icx_20000_50.txt =====
+profiling/baseline/linreg_icx_O3: error while loading shared libraries: libimf.so: cannot open shared object file: No such file or directory
+
+ Performance counter stats for 'profiling/baseline/linreg_icx_O3 20000 50':
+
+           107,743      cycles:u                  #    0.284 GHz                    
+            83,027      instructions:u            #    0.77  insn per cycle         
+            24,949      branches:u                #   65.741 M/sec                  
+             1,030      branch-misses:u           #    4.13% of all branches        
+            17,110      L1-dcache-loads:u         #   45.085 M/sec                  
+               549      L1-dcache-load-misses:u   #    3.21% of all L1-dcache accesses
+                93      LLC-loads:u               #    0.245 M/sec                  
+                59      LLC-load-misses:u         #   63.44% of all LL-cache accesses
+              0.38 msec task-clock:u              #    0.019 CPUs utilized          
+
+       0.020171568 seconds time elapsed
+
+       0.000000000 seconds user
+       0.000928000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_icx_2000_2000.txt =====
+profiling/baseline/linreg_icx_O3: error while loading shared libraries: libimf.so: cannot open shared object file: No such file or directory
+
+ Performance counter stats for 'profiling/baseline/linreg_icx_O3 2000 2000':
+
+           108,475      cycles:u                  #    0.355 GHz                    
+            83,026      instructions:u            #    0.77  insn per cycle         
+            24,948      branches:u                #   81.559 M/sec                  
+             1,193      branch-misses:u           #    4.78% of all branches        
+            17,109      L1-dcache-loads:u         #   55.932 M/sec                  
+               504      L1-dcache-load-misses:u   #    2.95% of all L1-dcache accesses
+                96      LLC-loads:u               #    0.314 M/sec                  
+                70      LLC-load-misses:u         #   72.92% of all LL-cache accesses
+              0.31 msec task-clock:u              #    0.015 CPUs utilized          
+
+       0.020682872 seconds time elapsed
+
+       0.000000000 seconds user
+       0.000762000 seconds sys
+
+
+
+===== profiling/baseline/perf_basic_icx_50000_300.txt =====
+profiling/baseline/linreg_icx_O3: error while loading shared libraries: libimf.so: cannot open shared object file: No such file or directory
+
+ Performance counter stats for 'profiling/baseline/linreg_icx_O3 50000 300':
+
+           122,865      cycles:u                  #    0.337 GHz                    
+            83,026      instructions:u            #    0.68  insn per cycle         
+            24,948      branches:u                #   68.427 M/sec                  
+               934      branch-misses:u           #    3.74% of all branches        
+            17,109      L1-dcache-loads:u         #   46.926 M/sec                  
+               499      L1-dcache-load-misses:u   #    2.92% of all L1-dcache accesses
+                89      LLC-loads:u               #    0.244 M/sec                  
+                70      LLC-load-misses:u         #   78.65% of all LL-cache accesses
+              0.36 msec task-clock:u              #    0.036 CPUs utilized          
+
+       0.010190514 seconds time elapsed
+
+       0.000000000 seconds user
+       0.000965000 seconds sys
+
+
+
+===== profiling/baseline/perf_fp_gcc_20000_50.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_gcc_2000_2000.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_gcc_50000_300.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_icc_20000_50.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_icc_2000_2000.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_icc_50000_300.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_icx_20000_50.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_icx_2000_2000.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/perf_fp_icx_50000_300.txt =====
+event syntax error: '..structions,fp_arith_inst_retired.scalar_double,fp_arit..'
+                                  \___ parser error
+Run 'perf list' for a list of valid events
+
+ Usage: perf stat [<options>] [<command>]
+
+    -e, --event <event>   event selector. use 'perf list' to list available events
+
+===== profiling/baseline/vtune_ps_gcc_cfg2.txt =====
+Elapsed Time: 20.065s
+    IPC: 0.627
+     | The IPC may be too low. This could be caused by issues such as memory
+     | stalls, instruction starvation, branch misprediction or long latency
+     | instructions. Explore the other hardware-related metrics to identify what
+     | is causing low IPC.
+     |
+    DP GFLOPS: 0.499
+    Average CPU Frequency: 2.800 GHz
+Logical Core Utilization: 1.5% (0.984 out of 64)
+ | The metric value is low, which may signal a poor logical CPU cores
+ | utilization. Consider improving physical core utilization as the first step
+ | and then look at opportunities to utilize logical cores, which in some cases
+ | can improve processor throughput and overall performance of multi-threaded
+ | applications.
+ |
+    Physical Core Utilization: 1.5% (0.982 out of 64)
+     | The metric value is low, which may signal a poor physical CPU cores
+     | utilization caused by:
+     |     - load imbalance
+     |     - threading runtime overhead
+     |     - contended synchronization
+     |     - thread/process underutilization
+     |     - incorrect affinity that utilizes logical cores instead of physical
+     |       cores
+     | Run the HPC Performance Characterization analysis to estimate the
+     | efficiency of MPI and OpenMP parallelism or run the Locks and Waits
+     | analysis to identify parallel bottlenecks for other parallel runtimes.
+     |
+Microarchitecture Usage: 12.5% of Pipeline Slots
+ | You code efficiency on this platform is too low.
+ | 
+ | Possible cause: memory stalls, instruction starvation, branch misprediction
+ | or long latency instructions.
+ | 
+ | Next steps: Run Microarchitecture Exploration analysis to identify the cause
+ | of the low microarchitecture usage efficiency.
+ |
+    Retiring: 12.5% of Pipeline Slots
+    Front-End Bound: 1.2% of Pipeline Slots
+    Bad Speculation: 0.7% of Pipeline Slots
+    Back-End Bound: 85.6% of Pipeline Slots
+     | A significant portion of pipeline slots are remaining empty. When
+     | operations take too long in the back-end, they introduce bubbles in the
+     | pipeline that ultimately cause fewer pipeline slots containing useful
+     | work to be retired per cycle than the machine is capable to support. This
+     | opportunity cost results in slower execution. Long-latency operations
+     | like divides and memory operations can cause this, as can too many
+     | operations being directed to a single execution port (for example, more
+     | multiply operations arriving in the back-end per cycle than the execution
+     | unit can support).
+     |
+        Memory Bound: 65.5% of Pipeline Slots
+         | The metric value is high. This can indicate that the significant
+         | fraction of execution pipeline slots could be stalled due to demand
+         | memory load and stores. Use Memory Access analysis to have the metric
+         | breakdown by memory hierarchy, memory bandwidth information,
+         | correlation by memory objects.
+         |
+            L1 Bound: 0.2% of Clockticks
+            L2 Bound: 0.0% of Clockticks
+            L3 Bound: 25.6% of Clockticks
+             | This metric shows how often CPU was stalled on L3 cache, or
+             | contended with a sibling Core. Avoiding cache misses (L2
+             | misses/L3 hits) improves the latency and increases performance.
+             |
+                L3 Latency: 100.0% of Clockticks
+                 | This metric shows a fraction of cycles with demand load
+                 | accesses that hit the L3 cache under unloaded scenarios
+                 | (possibly L3 latency limited). Avoiding private cache misses
+                 | (i.e. L2 misses/L3 hits) will improve the latency, reduce
+                 | contention with sibling physical cores and increase
+                 | performance. Note the value of this node may overlap with its
+                 | siblings.
+                 |
+            DRAM Bound: 38.9% of Clockticks
+             | This metric shows how often CPU was stalled on the main memory
+             | (DRAM). Caching typically improves the latency and increases
+             | performance.
+             |
+                Memory Bandwidth: 75.1% of Clockticks
+                 | Issue: A significant fraction of cycles was stalled due to
+                 | approaching bandwidth limits of the main memory (DRAM).
+                 | 
+                 | Tips: Improve data accesses to reduce cacheline transfers
+                 | from/to memory using these possible techniques:
+                 |     - Consume all bytes of each cacheline before it is
+                 |       evicted (for example, reorder structure elements and
+                 |       split non-hot ones).
+                 |     - Merge compute-limited and bandwidth-limited loops.
+                 |     - Use NUMA optimizations on a multi-socket system.
+                 | 
+                 | Note: software prefetches do not help a bandwidth-limited
+                 | application.
+                 |
+                Memory Latency: 14.1% of Clockticks
+                 | Issue: A significant fraction of cycles was stalled due to
+                 | the latency of the main memory (DRAM).
+                 | 
+                 | Tips: Improve data accesses or interleave them with compute
+                 | using such possible techniques as data layout re-structuring
+                 | or software prefetches (through the compiler).
+                 |
+                    Local DRAM: 100.0% of Clockticks
+                     | The number of CPU stalls on loads from the local memory
+                     | exceeds the threshold. Consider caching data to improve
+                     | the latency and increase the performance.
+                     |
+                    Remote DRAM: 0.0% of Clockticks
+                    Remote Cache: 0.0% of Clockticks
+            Store Bound: 0.0% of Clockticks
+        Core Bound: 20.1% of Pipeline Slots
+         | This metric represents how much Core non-memory issues were of a
+         | bottleneck. Shortage in hardware compute resources, or dependencies
+         | software's instructions are both categorized under Core Bound. Hence
+         | it may indicate the machine ran out of an OOO resources, certain
+         | execution units are overloaded or dependencies in program's data- or
+         | instruction- flow are limiting the performance (e.g. FP-chained long-
+         | latency arithmetic operations).
+         |
+Memory Bound: 65.5% of Pipeline Slots
+ | The metric value is high. This can indicate that the significant fraction of
+ | execution pipeline slots could be stalled due to demand memory load and
+ | stores. Use Memory Access analysis to have the metric breakdown by memory
+ | hierarchy, memory bandwidth information, correlation by memory objects.
+ |
+    Cache Bound: 25.7% of Clockticks
+     | A significant proportion of cycles are being spent on data fetches from
+     | caches. Check Memory Access analysis to see if accesses to L2 or L3
+     | caches are problematic and consider applying the same performance tuning
+     | as you would for a cache-missing workload. This may include reducing the
+     | data working set size, improving data access locality, blocking or
+     | partitioning the working set to fit in the lower cache levels, or
+     | exploiting hardware prefetchers. Consider using software prefetchers, but
+     | note that they can interfere with normal loads, increase latency, and
+     | increase pressure on the memory system. This metric includes coherence
+     | penalties for shared data. Check Microarchitecture Exploration analysis
+     | to see if contested accesses or data sharing are indicated as likely
+     | issues.
+     |
+    DRAM Bound: 38.9% of Clockticks
+     | The metric value is high. This indicates that a significant fraction of
+     | cycles could be stalled on the main memory (DRAM) because of demand loads
+     | or stores.
+     |
+     | The code is memory bandwidth bound, which means that there are a
+     | significant fraction of cycles during which the bandwidth limits of the
+     | main memory are being reached and the code could stall. Review the
+     | Bandwidth Utilization Histogram to estimate the scale of the issue.
+     | Improve data accesses to reduce cacheline transfers from/to memory using
+     | these possible techniques: 1) consume all bytes of each cacheline before
+     | it is evicted (for example, reorder structure elements and split non-hot
+     | ones); 2) merge compute-limited and bandwidth-limited loops; 3) use NUMA
+     | optimizations on a multi-socket system.
+     |
+     | The code is latency bound, which means that there are a significant
+     | fraction of cycles during which the code could be stalled due to main
+     | memory latency. Consider optimizing data layout or using software
+     | prefetches through the compiler to improve cache reuse and to reduce the
+     | data fetched from the main memory.
+     |
+    NUMA: % of Remote Accesses: 0.0%
+Vectorization: 0.0% of Packed FP Operations
+ | This code has floating point operations and is not vectorized. Consider
+ | either recompiling the code with optimization options that allow
+ | vectorization or using Intel Advisor to vectorize the loops.
+ |
+    Instruction Mix
+        SP FLOPs: 0.0% of uOps
+            Packed: 0.0% from SP FP
+                128-bit: 0.0% from SP FP
+                256-bit: 0.0% from SP FP
+                512-bit: 0.0% from SP FP
+            Scalar: 0.0% from SP FP
+        DP FLOPs: 28.9% of uOps
+            Packed: 0.0% from DP FP
+                128-bit: 0.0% from DP FP
+                256-bit: 0.0% from DP FP
+                512-bit: 0.0% from DP FP
+            Scalar: 100.0% from DP FP
+             | This code has floating point operations and is not vectorized.
+             | Consider either recompiling the code with optimization options
+             | that allow vectorization or using Intel Advisor to vectorize the
+             | loops.
+             |
+        x87 FLOPs: 0.0% of uOps
+        Non-FP: 71.1% of uOps
+    FP Arith/Mem Rd Instr. Ratio: 1.024
+    FP Arith/Mem Wr Instr. Ratio: 47.332
+Collection and Platform Info
+    Application Command Line: profiling/baseline/linreg_gcc_O3 "50000" "300" 
+    Operating System: 4.18.0-305.3.1.el8_4.x86_64 \S Kernel \r on an \m 
+    Computer Name: c206-3
+    Result Size: 3.5 MB 
+    Collection start time: 15:07:30 09/12/2026 UTC
+    Collection stop time: 15:07:50 09/12/2026 UTC
+    Collector Type: Driverless Perf per-process counting
+    CPU
+        Name: Intel(R) Xeon(R) Processor code named Icelake
+        Frequency: 2.200 GHz
+        Logical CPU Count: 64
+        Cache Allocation Technology
+            Level 2 capability: not detected
+            Level 3 capability: available
+
+Recommendations:
+    Hotspots: Start with Hotspots analysis to understand the efficiency of your algorithm.
+     | Use Hotspots analysis to identify the most time consuming functions.
+     | Drill down to see the time spent on every line of code.
+    Threading: There is poor utilization of logical CPU cores (1.5%) in your application.
+     |  Use Threading to explore more opportunities to increase parallelism in
+     | your application.
+    HPC Performance Characterization: Vectorization (0.0%) is low. This code has floating point operations and is not vectorized. Consider either recompiling the code with optimization options that allow vectorization or using Intel Advisor to vectorize the loops.
+     | Use HPC Performance Characterization analysis to examine the performance
+     | of compute-intensive applications. Understand CPU/GPU utilization and get
+     | information about OpenMP efficiency, memory access, and vectorization.
+    Memory Access: The Memory Bound metric is high  (65.5%). A significant fraction of execution pipeline slots could be stalled due to demand memory load and stores.
+     | Use Memory Access analysis to measure metrics that can identify memory
+     | access issues.
+    Microarchitecture Exploration: There is low microarchitecture usage (12.5%) of available hardware resources.
+     | Run Microarchitecture Exploration analysis to analyze CPU
+     | microarchitecture bottlenecks that can affect application performance.
+
+If you want to skip descriptions of detected performance issues in the report,
+enter: vtune -report summary -report-knob show-issues=false -r <my_result_dir>.
+Alternatively, you may view the report in the csv format: vtune -report
+<report_name> -format=csv.
+
+===== profiling/baseline/vtune_hs_gcc_cfg2.txt =====
+Function           CPU Time  CPU Time:Effective Time  CPU Time:Spin Time  CPU Time:Overhead Time  Module         Function (Full)    Source File  Start Address
+-----------------  --------  -----------------------  ------------------  ----------------------  -------------  -----------------  -----------  -------------
+compute_XtX_naive   19.650s                  19.650s                  0s                      0s  linreg_gcc_O3  compute_XtX_naive  linreg.c     0x1830       
+func@0x7dcb0         0.180s                   0.180s                  0s                      0s  libm.so.6      func@0x7dcb0       [Unknown]    0x7dcb0      
+rng_gaussian         0.150s                   0.150s                  0s                      0s  linreg_gcc_O3  rng_gaussian       rng.c        0x2a10       
+func@0x772e0         0.120s                   0.120s                  0s                      0s  libm.so.6      func@0x772e0       [Unknown]    0x772e0      
+rng_uniform          0.040s                   0.040s                  0s                      0s  linreg_gcc_O3  rng_uniform        rng.c        0x2a41       
+generate_data        0.040s                   0.040s                  0s                      0s  linreg_gcc_O3  generate_data      linreg.c     0x1700       
+compute_Xty_naive    0.040s                   0.040s                  0s                      0s  linreg_gcc_O3  compute_Xty_naive  linreg.c     0x131e       
+func@0x1070          0.010s                   0.010s                  0s                      0s  linreg_gcc_O3  func@0x1070        [Unknown]    0x1070       
+func@0x1080          0.010s                   0.010s                  0s                      0s  linreg_gcc_O3  func@0x1080        [Unknown]    0x1080       
+pivot_and_swap       0.010s                   0.010s                  0s                      0s  linreg_gcc_O3  pivot_and_swap     gaussian.c   0x1a90       
+
+===== profiling/baseline/vtune_hs_gcc_cfg3.txt =====
+Function                    CPU Time  CPU Time:Effective Time  CPU Time:Spin Time  CPU Time:Overhead Time  Module         Function (Full)             Source File  Start Address
+--------------------------  --------  -----------------------  ------------------  ----------------------  -------------  --------------------------  -----------  -------------
+compute_XtX_naive            18.990s                  18.990s                  0s                      0s  linreg_gcc_O3  compute_XtX_naive           linreg.c     0x1830       
+gaussian_elimination_solve    1.400s                   1.400s                  0s                      0s  linreg_gcc_O3  gaussian_elimination_solve  gaussian.c   0x1960       
+func@0x7dcb0                  0.080s                   0.080s                  0s                      0s  libm.so.6      func@0x7dcb0                [Unknown]    0x7dcb0      
+rng_gaussian                  0.040s                   0.040s                  0s                      0s  linreg_gcc_O3  rng_gaussian                rng.c        0x2a10       
+func@0x15af50                 0.010s                   0.010s                  0s                      0s  libc.so.6      func@0x15af50               [Unknown]    0x15af50     
+rng_uniform                   0.010s                   0.010s                  0s                      0s  linreg_gcc_O3  rng_uniform                 rng.c        0x2a14       
+pivot_and_swap                0.010s                   0.010s                  0s                      0s  linreg_gcc_O3  pivot_and_swap              gaussian.c   0x1a90       
+func@0x15aae0                 0.010s                   0.010s                  0s                      0s  libc.so.6      func@0x15aae0               [Unknown]    0x15aae0     
+compute_Xty_naive             0.010s                   0.010s                  0s                      0s  linreg_gcc_O3  compute_Xty_naive           linreg.c     0x131e       
+func@0x772e0                  0.010s                   0.010s                  0s                      0s  libm.so.6      func@0x772e0                [Unknown]    0x772e0      
+
+===== profiling/baseline/cg_annotate_gcc_cfg1.txt (top 150 lines) =====
+--------------------------------------------------------------------------------
+I1 cache:         32768 B, 64 B, 8-way associative
+D1 cache:         49152 B, 64 B, 12-way associative
+LL cache:         50331648 B, 64 B, 12-way associative
+Command:          profiling/baseline/linreg_gcc_O3 20000 50
+Data file:        profiling/baseline/cachegrind_gcc_cfg1.out
+Events recorded:  Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw Bc Bcm Bi Bim
+Events shown:     Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw Bc Bcm Bi Bim
+Event sort order: Ir I1mr ILmr Dr D1mr DLmr Dw D1mw DLmw Bc Bcm Bi Bim
+Thresholds:       0.1 100 100 100 100 100 100 100 100 100 100 100 100
+Include dirs:     
+User annotated:   
+Auto-annotation:  on
+
+--------------------------------------------------------------------------------
+Ir               I1mr         ILmr         Dr              D1mr           DLmr           Dw              D1mw         DLmw         Bc              Bcm            Bi           Bim          
+--------------------------------------------------------------------------------
+282,667 (100.0%) 939 (100.0%) 932 (100.0%) 64,024 (100.0%) 2,663 (100.0%) 2,268 (100.0%) 16,550 (100.0%) 663 (100.0%) 634 (100.0%) 57,815 (100.0%) 6,175 (100.0%) 418 (100.0%) 179 (100.0%)  PROGRAM TOTALS
+
+--------------------------------------------------------------------------------
+Ir               I1mr         ILmr         Dr              D1mr           DLmr           Dw              D1mw         DLmw         Bc              Bcm            Bi           Bim           file:function
+--------------------------------------------------------------------------------
+208,451 (73.74%) 777 (82.75%) 772 (82.83%) 49,039 (76.59%) 1,574 (59.11%) 1,378 (60.76%) 16,144 (97.55%) 656 (98.94%) 629 (99.21%) 41,749 (72.21%) 4,070 (65.91%) 405 (96.89%) 170 (94.97%)  ???:???
+ 71,425 (25.27%)  10 ( 1.06%)  10 ( 1.07%) 14,293 (22.32%) 1,057 (39.69%)   888 (39.15%)     17 ( 0.10%)   1 ( 0.15%)   0          15,741 (27.23%) 2,014 (32.62%)   2 ( 0.48%)   2 ( 1.12%)  ???:_dl_addr
+  1,029 ( 0.36%)  11 ( 1.17%)  11 ( 1.18%)    227 ( 0.35%)     4 ( 0.15%)     0             178 ( 1.08%)   0            0             144 ( 0.25%)    22 ( 0.36%)   1 ( 0.24%)   1 ( 0.56%)  ???:malloc
+    356 ( 0.13%)   4 ( 0.43%)   2 ( 0.21%)     76 ( 0.12%)    14 ( 0.53%)     0              19 ( 0.11%)   0            0              44 ( 0.08%)    32 ( 0.52%)   0            0           ???:__tunable_get_val
+
+
+===== profiling/baseline/perf_report_gcc_2000_2000.txt (top 150 lines) =====
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 85K of event 'cycles:u'
+# Event count (approx.): 57738767716
+#
+# Overhead  Command        Shared Object     Symbol                        
+# ........  .............  ................  ..............................
+#
+    92.10%  linreg_gcc_O3  linreg_gcc_O3     [.] compute_XtX_naive
+     7.13%  linreg_gcc_O3  linreg_gcc_O3     [.] gaussian_elimination_solve
+     0.22%  linreg_gcc_O3  linreg_gcc_O3     [.] rng_gaussian
+     0.08%  linreg_gcc_O3  linreg_gcc_O3     [.] generate_data
+     0.04%  linreg_gcc_O3  linreg_gcc_O3     [.] main
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773d5
+     0.02%  linreg_gcc_O3  libc-2.31.so      [.] 0x000000000015abbf
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773d0
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] @plt
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000772f4
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dcc6
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddeb
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dcb2
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007738d
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007732b
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dce7
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773c2
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007730e
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddf5
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007737c
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077348
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773d9
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007735a
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dccb
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df6a
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773b9
+     0.01%  linreg_gcc_O3  linreg_gcc_O3     [.] cos@plt
+     0.01%  linreg_gcc_O3  libc-2.31.so      [.] 0x000000000015afcd
+     0.01%  linreg_gcc_O3  linreg_gcc_O3     [.] log@plt
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e076
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e134
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e081
+     0.00%  linreg_gcc_O3  [unknown]         [k] 0xffffffff92400b87
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df97
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e192
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dde1
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1a7
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df27
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddc4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd09
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df07
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773a4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007736a
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dee5
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de93
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df03
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077393
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007def4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dea4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773ac
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2df
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000774a9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de1f
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773a8
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dcd9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddc0
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007740b
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df80
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e067
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df10
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd49
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077467
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000774ae
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfb1
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000774a4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e01c
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e36d
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df59
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1c1
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2c4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dff9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e072
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e03b
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007def9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfe9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dedb
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1b2
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd58
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ded6
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dec3
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] log
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df41
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfb5
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1b7
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dec7
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df0b
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ded3
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dda6
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd65
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773f3
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddba
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de31
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e345
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077387
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df9b
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2f5
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e368
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e177
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddb5
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1bd
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de0b
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e05c
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dea9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e056
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e006
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077451
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de72
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e142
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077432
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dff6
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de59
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2cd
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e06c
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e053
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de97
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e003
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de6e
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2fe
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e162
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077444
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007749b
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e105
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007deff
+     0.00%  linreg_gcc_O3  ld-2.31.so        [.] 0x0000000000009ed2
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e155
+     0.00%  linreg_gcc_O3  ld-2.31.so        [.] 0x000000000000a0e1
+     0.00%  linreg_gcc_O3  ld-2.31.so        [.] 0x000000000000b930
+     0.00%  linreg_gcc_O3  ld-2.31.so        [.] 0x0000000000001090
+
+
+#
+# (Tip: To see callchains in a more compact form: perf report -g folded)
+#
+
+===== profiling/baseline/perf_report_gcc_50000_300.txt (top 150 lines) =====
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 83K of event 'cycles:u'
+# Event count (approx.): 56997286027
+#
+# Overhead  Command        Shared Object     Symbol                        
+# ........  .............  ................  ..............................
+#
+    97.08%  linreg_gcc_O3  linreg_gcc_O3     [.] compute_XtX_naive
+     0.86%  linreg_gcc_O3  linreg_gcc_O3     [.] rng_gaussian
+     0.21%  linreg_gcc_O3  linreg_gcc_O3     [.] generate_data
+     0.21%  linreg_gcc_O3  linreg_gcc_O3     [.] main
+     0.07%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773d0
+     0.06%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773d5
+     0.04%  linreg_gcc_O3  libm-2.31.so      [.] @plt
+     0.04%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dcc6
+     0.04%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dce7
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773a4
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007738d
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007736a
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] log
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddeb
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dcb2
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773c2
+     0.03%  linreg_gcc_O3  linreg_gcc_O3     [.] cos@plt
+     0.03%  linreg_gcc_O3  linreg_gcc_O3     [.] log@plt
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df6a
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007737c
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077348
+     0.03%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007732b
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dcd9
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000772f4
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773d9
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddf5
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007730e
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773b9
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e072
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df59
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dccb
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007def9
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd09
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e076
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007735a
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007deff
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df27
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df80
+     0.02%  linreg_gcc_O3  linreg_gcc_O3     [.] gaussian_elimination_solve
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df41
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfa3
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df07
+     0.02%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e067
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dde1
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773ac
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e03b
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddc4
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e155
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773a8
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df97
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1b2
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dec3
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dde5
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007def4
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de81
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e06c
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de97
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1bd
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e08f
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000774a9
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de93
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de31
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfb5
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e043
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e177
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e142
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df0b
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077451
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dea4
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dedb
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de72
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000774a4
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfcb
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007747a
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e19b
+     0.01%  linreg_gcc_O3  [unknown]         [k] 0xffffffff92400b87
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e192
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e120
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de59
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddc0
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e162
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df03
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de0b
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd49
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfb1
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077467
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000774ae
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e16a
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de43
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1c1
+     0.01%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de84
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dff9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007de1f
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e134
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e01c
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1a7
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e081
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd87
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773f3
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e1b7
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e368
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df86
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfe9
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e372
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd58
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd72
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfff
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2fa
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077432
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077393
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077308
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007745a
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e006
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddba
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773a0
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dfed
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e056
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df4a
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x00000000000773ea
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e05c
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e00f
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df10
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077425
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2f5
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dea0
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077387
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e058
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dda6
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ded6
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077448
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddea
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2c4
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x0000000000077429
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007dd04
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007df5d
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007ddd2
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e2f0
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e003
+     0.00%  linreg_gcc_O3  libm-2.31.so      [.] 0x000000000007e048
+

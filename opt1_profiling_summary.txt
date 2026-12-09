@@ -1,0 +1,123 @@
+===== GCC opt1 vec report (filtered) =====
+linreg.c:53:3: missed: couldn't vectorize loop
+linreg.c:53:3: missed: not vectorized: control flow in loop.
+linreg.c:55:7: missed: couldn't vectorize loop
+linreg.c:56:24: missed: statement clobbers memory: xij_40 = rng_gaussian ();
+linreg.c:50:3: missed: couldn't vectorize loop
+linreg.c:51:36: missed: statement clobbers memory: _1 = rng_uniform ();
+linreg.c:51:36: missed: statement clobbers memory: _1 = rng_uniform ();
+linreg.c:56:24: missed: statement clobbers memory: xij_40 = rng_gaussian ();
+linreg.c:60:33: missed: statement clobbers memory: _17 = rng_gaussian ();
+linreg.c:87:3: missed: couldn't vectorize loop
+linreg.c:87:3: missed: not vectorized: multiple nested loops.
+linreg.c:89:7: missed: couldn't vectorize loop
+linreg.c:93:22: missed: not vectorized: complicated access pattern.
+linreg.c:92:11: optimized: loop vectorized using 64 byte vectors
+linreg.c:92:11: optimized:  loop versioned for vectorization because of possible aliasing
+linreg.c:92:11: optimized: loop vectorized using 32 byte vectors
+linreg.c:102:3: missed: couldn't vectorize loop
+linreg.c:106:23: missed: not vectorized: complicated access pattern.
+linreg.c:105:7: optimized: loop vectorized using 64 byte vectors
+linreg.c:105:7: optimized:  loop versioned for vectorization because of possible aliasing
+linreg.c:105:7: optimized: loop vectorized using 32 byte vectors
+linreg.c:72:3: missed: couldn't vectorize loop
+linreg.c:114:5: missed: not vectorized: unsupported use in stmt.
+linreg.c:125:3: missed: couldn't vectorize loop
+linreg.c:125:3: missed: not vectorized: control flow in loop.
+linreg.c:126:11: missed: statement clobbers memory: _9 = strcmp (_8, "--solver");
+linreg.c:129:18: missed: statement clobbers memory: seed_83 = strtoul (_8, 0B, 10);
+linreg.c:133:7: missed: statement clobbers memory: _14 = strcmp (solver_168, "ge");
+linreg.c:133:36: missed: statement clobbers memory: _15 = strcmp (solver_168, "gj");
+linreg.c:138:3: missed: statement clobbers memory: rng_seed (_17);
+linreg.c:140:25: missed: statement clobbers memory: X_58 = malloc (_20);
+linreg.c:141:33: missed: statement clobbers memory: beta_true_60 = malloc (_22);
+linreg.c:142:25: missed: statement clobbers memory: y_62 = malloc (_24);
+linreg.c:143:27: missed: statement clobbers memory: XtX_64 = malloc (_27);
+linreg.c:144:27: missed: statement clobbers memory: Xty_66 = malloc (_22);
+linreg.c:145:28: missed: statement clobbers memory: beta_68 = malloc (_22);
+linreg.c:153:3: missed: statement clobbers memory: generate_data (X_58, beta_true_60, y_62, _90, _88, 1.00000000000000002081668171172168513294309377670288085938e-2);
+linreg.c:157:3: missed: statement clobbers memory: compute_XtX_opt (X_58, XtX_64, _90, _88);
+linreg.c:158:3: missed: statement clobbers memory: compute_Xty_opt (X_58, y_62, Xty_66, _90, _88);
+linreg.c:159:7: missed: statement clobbers memory: _40 = strcmp (solver_45, "gj");
+linreg.c:160:7: missed: statement clobbers memory: gauss_jordan_solve (XtX_64, Xty_66, beta_68, _88);
+linreg.c:162:7: missed: statement clobbers memory: gaussian_elimination_solve (XtX_64, Xty_66, beta_68, _88);
+linreg.c:79:16: missed: statement clobbers memory: rms_132 = sqrt (_131);
+linreg.c:171:3: missed: statement clobbers memory: free (X_58);
+linreg.c:172:3: missed: statement clobbers memory: free (beta_true_60);
+linreg.c:173:3: missed: statement clobbers memory: free (y_62);
+linreg.c:174:3: missed: statement clobbers memory: free (XtX_64);
+linreg.c:175:3: missed: statement clobbers memory: free (Xty_66);
+linreg.c:176:3: missed: statement clobbers memory: free (beta_68);
+
+===== ICX opt1 vec report =====
+linreg.c:134:46: warning: data argument not used by format string [-Wformat-extra-args]
+      fprintf(stderr, "Use 'ge' or 'gj'.\n", solver);
+                      ~~~~~~~~~~~~~~~~~~~~~  ^
+1 warning generated.
+
+===== profiling/opt1_loop_interchange/perf_basic_gcc_20000_50.txt =====
+solver 'ge'. Use 'ge' or 'gj'.
+
+ Performance counter stats for 'profiling/opt1_loop_interchange/linreg_gcc_O3 20000 50':
+
+       143,380,240      cycles:u                  #    2.636 GHz                    
+       284,797,792      instructions:u            #    1.99  insn per cycle         
+        40,570,014      branches:u                #  745.862 M/sec                  
+         1,231,075      branch-misses:u           #    3.03% of all branches        
+        72,438,064      L1-dcache-loads:u         # 1331.741 M/sec                  
+           362,018      L1-dcache-load-misses:u   #    0.50% of all L1-dcache accesses
+            40,810      LLC-loads:u               #    0.750 M/sec                  
+            20,471      LLC-load-misses:u         #   50.16% of all LL-cache accesses
+             54.39 msec task-clock:u              #    0.756 CPUs utilized          
+
+       0.071987103 seconds time elapsed
+
+       0.050792000 seconds user
+       0.003912000 seconds sys
+
+
+
+===== profiling/opt1_loop_interchange/perf_basic_gcc_2000_2000.txt =====
+solver 'ge'. Use 'ge' or 'gj'.
+
+ Performance counter stats for 'profiling/opt1_loop_interchange/linreg_gcc_O3 2000 2000':
+
+    14,297,234,501      cycles:u                  #    2.591 GHz                    
+     9,351,379,395      instructions:u            #    0.65  insn per cycle         
+     1,473,423,859      branches:u                #  266.982 M/sec                  
+        10,158,843      branch-misses:u           #    0.69% of all branches        
+     2,911,248,979      L1-dcache-loads:u         #  527.514 M/sec                  
+     1,346,514,283      L1-dcache-load-misses:u   #   46.25% of all L1-dcache accesses
+       300,371,966      LLC-loads:u               #   54.427 M/sec                  
+       135,863,703      LLC-load-misses:u         #   45.23% of all LL-cache accesses
+          5,518.81 msec task-clock:u              #    0.998 CPUs utilized          
+
+       5.530445851 seconds time elapsed
+
+       5.488335000 seconds user
+       0.013956000 seconds sys
+
+
+
+===== profiling/opt1_loop_interchange/perf_basic_gcc_50000_300.txt =====
+solver 'ge'. Use 'ge' or 'gj'.
+
+ Performance counter stats for 'profiling/opt1_loop_interchange/linreg_gcc_O3 50000 300':
+
+     6,159,922,345      cycles:u                  #    2.624 GHz                    
+     6,985,865,336      instructions:u            #    1.13  insn per cycle         
+     1,049,677,540      branches:u                #  447.201 M/sec                  
+        17,825,447      branch-misses:u           #    1.70% of all branches        
+     2,015,888,935      L1-dcache-loads:u         #  858.842 M/sec                  
+       564,947,458      L1-dcache-load-misses:u   #   28.02% of all L1-dcache accesses
+         1,143,458      LLC-loads:u               #    0.487 M/sec                  
+           540,967      LLC-load-misses:u         #   47.31% of all LL-cache accesses
+          2,347.22 msec task-clock:u              #    0.994 CPUs utilized          
+
+       2.360821960 seconds time elapsed
+
+       2.325956000 seconds user
+       0.015961000 seconds sys
+
+
+

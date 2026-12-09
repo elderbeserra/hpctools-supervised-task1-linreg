@@ -1,0 +1,214 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12471082. Previous errors about TMPDIR can be discarded
+------------------------------------------------------------------------
+Loading GCC (cesga/2020 — Gentoo prefix GCC 10.1.0)...
+------------------------------------------------------------------------
+gcc (Gentoo 10.1.0-r2 p3) 10.1.0
+Compiling with gcc -O3 -march=native...
+========================================================================
+ Running Benchmarks for Compiler: GCC 10.1.0 (-O3 -march=native) (3 runs average)
+========================================================================
+
+--- Configuration: N = 20000, p = 50 ---
+Run 1: 0.015259 s
+Run 2: 0.014902 s
+Run 3: 0.015293 s
+Average compute time: 0.015151 s
+Max |beta - beta_true|: 0.000163
+RMS |beta - beta_true|: 0.000061
+
+--- Configuration: N = 50000, p = 300 ---
+Run 1: 1.756459 s
+Run 2: 1.718372 s
+Run 3: 1.751918 s
+Average compute time: 1.742250 s
+Max |beta - beta_true|: 0.000157
+RMS |beta - beta_true|: 0.000046
+
+--- Configuration: N = 2000, p = 2000 ---
+Run 1: 9.380990 s
+Run 2: 8.783592 s
+Run 3: 10.239192 s
+Average compute time: 9.467925 s
+Max |beta - beta_true|: 0.605765
+RMS |beta - beta_true|: 0.179134
+
+Compiling with gcc -Ofast -march=native...
+========================================================================
+ Running Benchmarks for Compiler: GCC 10.1.0 (-Ofast -march=native) (3 runs average)
+========================================================================
+
+--- Configuration: N = 20000, p = 50 ---
+Run 1: 0.014617 s
+Run 2: 0.014511 s
+Run 3: 0.014716 s
+Average compute time: 0.014615 s
+Max |beta - beta_true|: 0.000163
+RMS |beta - beta_true|: 0.000061
+
+--- Configuration: N = 50000, p = 300 ---
+Run 1: 1.688047 s
+Run 2: 1.688741 s
+Run 3: 1.694542 s
+Average compute time: 1.690443 s
+Max |beta - beta_true|: 0.000157
+RMS |beta - beta_true|: 0.000046
+
+--- Configuration: N = 2000, p = 2000 ---
+Run 1: 8.338787 s
+Run 2: 7.981588 s
+Run 3: 8.663019 s
+Average compute time: 8.327798 s
+Max |beta - beta_true|: 0.605765
+RMS |beta - beta_true|: 0.179134
+
+------------------------------------------------------------------------
+Loading Intel / icc (cesga/2020 + intel)...
+------------------------------------------------------------------------
+icc (ICC) 2021.3.0 20210609
+Compiling with icc -O3 -xHost...
+========================================================================
+ Running Benchmarks for Compiler: Intel ICC (-O3 -xHost) (3 runs average)
+========================================================================
+
+--- Configuration: N = 20000, p = 50 ---
+Run 1: 0.013201 s
+Run 2: 0.013056 s
+Run 3: 0.013041 s
+Average compute time: 0.013099 s
+Max |beta - beta_true|: 0.000163
+RMS |beta - beta_true|: 0.000061
+
+--- Configuration: N = 50000, p = 300 ---
+Run 1: 1.013189 s
+Run 2: 1.100771 s
+Run 3: 1.034222 s
+Average compute time: 1.049394 s
+Max |beta - beta_true|: 0.000157
+RMS |beta - beta_true|: 0.000046
+
+--- Configuration: N = 2000, p = 2000 ---
+Run 1: 9.691139 s
+Run 2: 10.604552 s
+Run 3: 11.500496 s
+Average compute time: 10.598729 s
+Max |beta - beta_true|: 0.605765
+RMS |beta - beta_true|: 0.179134
+
+Compiling with icc -Ofast -xHost...
+========================================================================
+ Running Benchmarks for Compiler: Intel ICC (-Ofast -xHost) (3 runs average)
+========================================================================
+
+--- Configuration: N = 20000, p = 50 ---
+Run 1: 0.013685 s
+Run 2: 0.013567 s
+Run 3: 0.013923 s
+Average compute time: 0.013725 s
+Max |beta - beta_true|: 0.000163
+RMS |beta - beta_true|: 0.000061
+
+--- Configuration: N = 50000, p = 300 ---
+Run 1: 1.080584 s
+Run 2: 1.059737 s
+Run 3: 1.051612 s
+Average compute time: 1.063978 s
+Max |beta - beta_true|: 0.000157
+RMS |beta - beta_true|: 0.000046
+
+--- Configuration: N = 2000, p = 2000 ---
+Run 1: 10.724857 s
+Run 2: 9.848237 s
+Run 3: 10.171497 s
+Average compute time: 10.248197 s
+Max |beta - beta_true|: 0.605765
+RMS |beta - beta_true|: 0.179134
+
+------------------------------------------------------------------------
+Loading Intel ICX (cesga/2020 + intel)...
+------------------------------------------------------------------------
+Intel(R) oneAPI DPC++/C++ Compiler 2021.3.0 (2021.3.0.20210619)
+Compiling with icx -O3 -xHost...
+========================================================================
+ Running Benchmarks for Compiler: Intel ICX (-O3 -xHost) (3 runs average)
+========================================================================
+
+--- Configuration: N = 20000, p = 50 ---
+Run 1: 0.011205 s
+Run 2: 0.011610 s
+Run 3: 0.011174 s
+Average compute time: 0.011330 s
+Max |beta - beta_true|: 0.000163
+RMS |beta - beta_true|: 0.000061
+
+--- Configuration: N = 50000, p = 300 ---
+Run 1: 0.917468 s
+Run 2: 0.919825 s
+Run 3: 0.917533 s
+Average compute time: 0.918275 s
+Max |beta - beta_true|: 0.000157
+RMS |beta - beta_true|: 0.000046
+
+--- Configuration: N = 2000, p = 2000 ---
+Run 1: 5.085936 s
+Run 2: 5.181700 s
+Run 3: 5.202358 s
+Average compute time: 5.156665 s
+Max |beta - beta_true|: 0.605765
+RMS |beta - beta_true|: 0.179134
+
+Compiling with icx -Ofast -xHost...
+========================================================================
+ Running Benchmarks for Compiler: Intel ICX (-Ofast -xHost) (3 runs average)
+========================================================================
+
+--- Configuration: N = 20000, p = 50 ---
+Run 1: 0.008779 s
+Run 2: 0.008920 s
+Run 3: 0.009422 s
+Average compute time: 0.009040 s
+Max |beta - beta_true|: 0.000163
+RMS |beta - beta_true|: 0.000061
+
+--- Configuration: N = 50000, p = 300 ---
+Run 1: 0.798030 s
+Run 2: 0.799492 s
+Run 3: 0.798516 s
+Average compute time: 0.798679 s
+Max |beta - beta_true|: 0.000157
+RMS |beta - beta_true|: 0.000046
+
+--- Configuration: N = 2000, p = 2000 ---
+Run 1: 4.818067 s
+Run 2: 5.406259 s
+Run 3: 5.259075 s
+Average compute time: 5.161134 s
+Max |beta - beta_true|: 0.605765
+RMS |beta - beta_true|: 0.179134
+
+All Task 2 benchmark runs completed!
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 12471082)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 12471082
+Cluster: finisterrae3
+User/Group: curso344/ulc
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:03:05
+CPU Efficiency: 97.37% of 00:03:10 core-walltime
+Job Wall-clock time: 00:03:10
+Memory Utilized: 65.92 MB
+Memory Efficiency: 3.22% of 2.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+
