@@ -131,7 +131,7 @@ int main(int argc, char **argv) {
   }
 
   if (strcmp(solver, "ge") != 0 && strcmp(solver, "gj") != 0) {
-      fprintf(stderr, "Use 'ge' or 'gj'.\n", solver);
+      fprintf(stderr, "Unknown solver '%s'. Use 'ge' or 'gj'.\n", solver);
       return 1;
   }
 
@@ -164,7 +164,7 @@ int main(int argc, char **argv) {
   timestamp(&t_end);
   double elapsed = diff_seconds(&t_start, &t_end);
 
-  fprintf(stderr, "solver '%s'. Use 'ge' or 'gj'.\n", solver);
+  printf("N = %d, p = %d, solver = %s\n", N, p, solver);
   printf("Compute time: %.6f s\n", elapsed);
   check_solution(beta, beta_true, p);
 
