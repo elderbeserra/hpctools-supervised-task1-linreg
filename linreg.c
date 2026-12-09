@@ -81,28 +81,30 @@ static void check_solution(const double *beta, const double *beta_true, int p) {
   printf("RMS |beta - beta_true|: %.6f\n", rms);
 }
 
-// Naive (ijk) multiplication to compute XtX = X^T * X (p x p matrix)
-void compute_XtX_naive(const double *X, double *XtX, int N, int p) {
-  memset(XtX, 0, p * p * sizeof(double));
-  for (int i = 0; i < p; i++) {
-      for (int j = 0; j < p; j++) {
-          double sum = 0.0;
-          for (int k = 0; k < N; k++) {
-              sum += X[k * p + i] * X[k * p + j];
+// Loop-interchanged (kij) multiplication to compute XtX = X^T * X (p x p matrix)
+void compute_XtX_opt(const double *X, double *XtX, int N, int p) {
+  memset(XtX, 0, (size_t)p * p * sizeof(double));
+  for (int k = 0; k < N; k++) {
+      const double *xk = &X[(size_t)k * p];
+      for (int i = 0; i < p; i++) {
+          double xki = xk[i];
+          double *row = &XtX[(size_t)i * p];
+          for (int j = 0; j < p; j++) {
+              row[j] += xki * xk[j];
           }
-          XtX[i * p + j] = sum;
       }
   }
 }
- 
-// Naive multiplication to compute Xty = X^T * y (p x 1 vector)
-void compute_Xty_naive(const double *X, const double *y, double *Xty, int N, int p) {
-  for (int i = 0; i < p; i++) {
-      double sum = 0.0;
-      for (int k = 0; k < N; k++) {
-          sum += X[k * p + i] * y[k];
+
+// Loop-interchanged (ki) multiplication to compute Xty = X^T * y (p x 1 vector)
+void compute_Xty_opt(const double *X, const double *y, double *Xty, int N, int p) {
+  memset(Xty, 0, (size_t)p * sizeof(double));
+  for (int k = 0; k < N; k++) {
+      const double *xk = &X[(size_t)k * p];
+      double yk = y[k];
+      for (int i = 0; i < p; i++) {
+          Xty[i] += xk[i] * yk;
       }
-      Xty[i] = sum;
   }
 }
  
@@ -152,8 +154,8 @@ int main(int argc, char **argv) {
 
   struct timespec t_start, t_end;
   timestamp(&t_start);
-  compute_XtX_naive(X, XtX, N, p);
-  compute_Xty_naive(X, y, Xty, N, p);
+  compute_XtX_opt(X, XtX, N, p);
+  compute_Xty_opt(X, y, Xty, N, p);
   if (strcmp(solver, "gj") == 0) {
       gauss_jordan_solve(XtX, Xty, beta, p);
   } else {
@@ -162,7 +164,7 @@ int main(int argc, char **argv) {
   timestamp(&t_end);
   double elapsed = diff_seconds(&t_start, &t_end);
 
-  printf("N = %d, p = %d, solver = %s\n", N, p, solver);
+  fprintf(stderr, "solver '%s'. Use 'ge' or 'gj'.\n", solver);
   printf("Compute time: %.6f s\n", elapsed);
   check_solution(beta, beta_true, p);
 
